@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Undangan Pernikahan</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: black;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    /* ===== COVER ===== */
+    .cover {
+      position: fixed;
+      inset: 0;
+      background: url('https://drive.google.com/file/d/1Zt5zmYsrzlfaKCZcCvAQkcOuM3nBFsMU/view?usp=drivesdk') center/cover no-repeat;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 10;
+    }
+
+    .cover-box {
+      background: rgba(0,0,0,0.65);
+      padding: 25px;
+      border-radius: 14px;
+      text-align: center;
+      color: white;
+      width: 90%;
+      max-width: 340px;
+    }
+
+    .cover-box h2 {
+      margin: 0 0 10px;
+      font-weight: normal;
+      font-size: 16px;
+    }
+
+    .guest-name {
+      font-size: 20px;
+      font-weight: bold;
+      margin-bottom: 20px;
+    }
+
+    .btn-open {
+      background: #d4af37;
+      color: black;
+      border: none;
+      padding: 12px 30px;
+      border-radius: 25px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    /* ===== VIDEO ===== */
+    .video-wrapper {
+      width: 100%;
+      max-width: 420px;
+      aspect-ratio: 9 / 16;
+      height: 100vh;
+      margin: auto;
+      position: relative;
+    }
+
+    iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+    }
+
+    /* ===== LOADING ===== */
+    .loading {
+      position: absolute;
+      inset: 0;
+      background: black;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 14px;
+      z-index: 5;
+    }
+
+    .spinner {
+      width: 40px;
+      height: 40px;
+      border: 4px solid #555;
+      border-top: 4px solid white;
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+      margin-bottom: 10px;
+    }
+
+    @keyframes spin {
+      from { transform: rotate(0deg); }
+      to   { transform: rotate(360deg); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===== COVER ===== -->
+  <div class="cover" id="cover">
+    <div class="cover-box">
+      <h2>Kepada Yth</h2>
+      <div class="guest-name" id="guestName">Tamu Undangan</div>
+      <button class="btn-open" onclick="openInvitation()">
+        Buka Undangan
+      </button>
+    </div>
+  </div>
+
+  <!-- ===== VIDEO ===== -->
+  <div class="video-wrapper">
+    <div class="loading" id="loading">
+      <div>
+        <div class="spinner"></div>
+        Memuat video...
+      </div>
+    </div>
+
+    <iframe
+      src="https://drive.google.com/file/d/https://drive.google.com/file/d/1o3wN0Muif1M7giFV-B7fZ_tLGU7J4VM6/view?usp=drivesdk/preview"
+      allow="autoplay"
+      onload="hideLoading()">
+    </iframe>
+  </div>
+
+  <!-- ===== SCRIPT ===== -->
+  <script>
+    // Ambil nama tamu dari URL (?to=)
+    const params = new URLSearchParams(window.location.search);
+    const guest = params.get('to');
+
+    if (guest) {
+      document.getElementById('guestName').innerText =
+        decodeURIComponent(guest.replace(/\+/g, ' '));
+    }
+
+    function openInvitation() {
+      document.getElementById('cover').style.display = 'none';
+    }
+
+    function hideLoading() {
+      document.getElementById('loading').style.display = 'none';
+    }
+  </script>
+
+</body>
+</html>
